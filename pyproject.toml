@@ -1,0 +1,57 @@
+[project]
+name = "ipa-nfrs-converter"
+version = "0.1.0"
+description = "IPA 非機能要求グレード活用シートを変換するツール"
+readme = "README.md"
+authors = [{ name = "lio0oil", email = "lio0oil@example.com" }]
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2.0",
+    "xlrd>=2.0.1",     # .xls (旧形式) の読み込みに必要
+    "openpyxl>=3.1.0", # .xlsx の読み出し/書き出しに必要
+    "pydantic>=2.6.0", # データバリデーション用
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.3.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.15.1",
+    "hypothesis>=6.100.0",
+    "pre-commit>=4.5.1",
+    "detect-secrets>=1.5.0",
+]
+
+[project.scripts]
+ipa-nfrs-converter = "ipa_nfrs_converter.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.2,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "C90", "I", "N", "UP", "B", "SIM", "RUF", "PLC"]
+ignore = []
+
+[tool.pyright]
+include = ["src", "tests"]
+extraPaths = ["src", "."]
+exclude = ["**/node_modules", "**/__pycache__", ".venv", "venv"]
+typeCheckingMode = "standard"
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--cov=src --cov-report=term-missing --cov-branch"

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "quality-check",
+            "type": "command",
+            "command": "uv run scripts/check.py"
+          }
+        ]
+      }
+    ]
+  }
+}
